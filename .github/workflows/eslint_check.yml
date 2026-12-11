@@ -15,16 +15,23 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout code
-        uses: actions/checkout@v2
+      - name: Checkout module
+        uses: actions/checkout@v4
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v2
+      - name: Checkout shared frontend lint configuration
+        uses: actions/checkout@v4
         with:
-          node-version: 14
+          repository: openimis/openimis-fe_js
+          ref: develop
+          path: openimis-fe
+          sparse-checkout: lint
 
-      - name: Install dependencies
-        run: yarn install
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install linter
+        run: npm ci --prefix openimis-fe/lint --no-audit --no-fund
 
       - name: Run ESLint
-        run: npx eslint src
+        run: openimis-fe/lint/node_modules/.bin/eslint -c openimis-fe/lint/eslint.config.mjs --no-config-lookup src

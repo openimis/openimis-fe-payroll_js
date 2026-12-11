@@ -254,14 +254,11 @@ describe('approving a payroll for payment', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
-  // Currently fails: all three decisions are labelled with payroll.mutation.closeLabel,
-  // a key the module's translations do not define, so the journal shows the raw
-  // message id — and a rejection or payment would read as a close if it did exist.
-  it.fails.each([
+  it.each([
     ['Approve and Close', 'closePayroll', 'StrategyCash'],
     ['Reject', 'rejectPayroll', 'StrategyCash'],
     ['Make Payment', 'makePaymentForPayroll', 'StrategyOnlinePayment'],
-  ])('labels the journal entry of %s with a translated message', async (name, creator, paymentMethod) => {
+  ])('gives %s a translated journal label', async (name, creator, paymentMethod) => {
     const spies = actions();
     renderDialog({ ...spies, payrollDetail: payrollDetail({ paymentMethod }) });
     await openSummary();

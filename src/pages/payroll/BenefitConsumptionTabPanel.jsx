@@ -1,6 +1,5 @@
 import React from 'react';
-import { Tab } from '@mui/material';
-import { PublishedComponent, useTranslations } from '@openimis/fe-core';
+import { PublishedComponent, useTranslations, Tab } from '@openimis/fe-core';
 import {
   BENEFIT_CONSUMPTION_LIST_TAB_VALUE,
   MODULE_NAME,
@@ -26,7 +25,7 @@ function BenefitConsumptionsTabLabel({
 function BenefitConsumptionsTabPanel({ value, rights, payrollUuid }) {
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="payroll"
       index={BENEFIT_CONSUMPTION_LIST_TAB_VALUE}
       value={value}

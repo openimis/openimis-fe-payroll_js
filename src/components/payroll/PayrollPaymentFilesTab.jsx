@@ -1,7 +1,6 @@
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Tab } from '@mui/material';
-import { PublishedComponent, useTranslations } from '@openimis/fe-core';
+import { PublishedComponent, useTranslations, Tab } from '@openimis/fe-core';
 import {
   MODULE_NAME, PAYROLL_PAYMENT_FILES_TAB_VALUE,
 } from '../../constants';
@@ -31,7 +30,7 @@ function PayrollPaymentFilesTabPanel({ value, payrollUuid, isInTask }) {
 
   return (
     <PublishedComponent
-      pubRef="policyHolder.TabPanel"
+      pubRef="core.TabPanel"
       module="payroll"
       index={PAYROLL_PAYMENT_FILES_TAB_VALUE}
       value={value}

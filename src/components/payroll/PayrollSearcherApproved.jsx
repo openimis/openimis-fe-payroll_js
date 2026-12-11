@@ -8,7 +8,6 @@ import {
   useModulesManager,
   useTranslations,
   coreConfirm,
-  clearConfirm,
   journalize,
 } from '@openimis/fe-core';
 import PayrollFilter from './PayrollFilter';
@@ -19,6 +18,12 @@ import {
 import { fetchPayrolls } from '../../actions';
 import PaymentApproveForPaymentSummary from './dialogs/PaymentApproveForPaymentSummary';
 import PayrollReconciliationFilesDialog from './dialogs/PayrollReconciliationFilesDialog';
+
+// Declared once: a component type created on each render would make React remount the
+// filters, and their pickers would query the server again.
+function StatusReadOnlyPayrollFilter({ filters, onChangeFilters }) {
+  return <PayrollFilter filters={filters} onChangeFilters={onChangeFilters} statusReadOnly />;
+}
 
 function PayrollSearcherApproved({
   fetchingPayrolls,
@@ -110,14 +115,10 @@ function PayrollSearcherApproved({
 
   const onDoubleClick = (payroll) => openPayroll(payroll);
 
-  const payrollFilter = ({ filters, onChangeFilters }) => (
-    <PayrollFilter filters={filters} onChangeFilters={onChangeFilters} statusReadOnly />
-  );
-
   return (
     <Searcher
       module="payroll"
-      FilterPane={payrollFilter}
+      FilterPane={StatusReadOnlyPayrollFilter}
       fetch={fetch}
       items={payrolls}
       itemsPageInfo={pageInfo}
@@ -144,7 +145,6 @@ const mapStateToProps = (state) => ({
   payrolls: state.payroll.payrolls,
   pageInfo: state.payroll.payrollsPageInfo,
   totalCount: state.payroll.payrollsTotalCount,
-  confirmed: state.core.confirmed,
   submittingMutation: state.payroll.submittingMutation,
   mutation: state.payroll.mutation,
 });
@@ -152,7 +152,6 @@ const mapStateToProps = (state) => ({
 const mapDispatchToProps = (dispatch) => bindActionCreators({
   fetchPayrolls,
   journalize,
-  clearConfirm,
   coreConfirm,
 }, dispatch);
 
